@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+ <let name="urdf_file" value="$(find-pkg-share hanh_description)/urdf/hanh.urdf" />
+
+ 
+ 
+ <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+   <param name="robot_description" value="$(file-content $(var urdf_file))" type="str" />
+ </node>
+
+ <node pkg="rviz2" exec="rviz2" name="rviz2" 
+   args="-d $(find-pkg-share hanh_description)/config/config.rviz"/>
+</launch>
+
+ 
